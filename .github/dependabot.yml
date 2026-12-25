@@ -1,20 +1,82 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: /
+    directory: "/"
     schedule:
-      interval: monthly
-    open-pull-requests-limit: 2
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 0
     groups:
-      routine:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
+      security-patch:
+        applies-to: security-updates
+        update-types:
+          - "patch"
+        patterns:
+          - "*"
+      security-minor-major:
+        applies-to: security-updates
+        update-types:
+          - "minor"
+          - "major"
+        patterns:
+          - "*"
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 0
+    groups:
+      security-patch:
+        applies-to: security-updates
+        update-types:
+          - "patch"
+        patterns:
+          - "*"
+      security-minor-major:
+        applies-to: security-updates
+        update-types:
+          - "minor"
+          - "major"
+        patterns:
+          - "*"
+  - package-ecosystem: docker-compose
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 0
+    groups:
+      security-patch:
+        applies-to: security-updates
+        update-types:
+          - "patch"
+        patterns:
+          - "*"
+      security-minor-major:
+        applies-to: security-updates
+        update-types:
+          - "minor"
+          - "major"
+        patterns:
+          - "*"
   - package-ecosystem: github-actions
-    directory: /
+    directory: "/"
     schedule:
-      interval: monthly
-    open-pull-requests-limit: 2
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 0
     groups:
-      routine:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
+      security-patch:
+        applies-to: security-updates
+        update-types:
+          - "patch"
+        patterns:
+          - "*"
+      security-minor-major:
+        applies-to: security-updates
+        update-types:
+          - "minor"
+          - "major"
+        patterns:
+          - "*"
